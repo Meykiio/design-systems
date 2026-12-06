@@ -784,10 +784,10 @@ section.hero p{font-size:16px;color:var(--on-surface-muted);max-width:520px;line
     <div class="gallery">
       <div class="gallery-main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M16 2l4 3-2 3-2-3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5l-2 3-2-3 4-3a4 4 0 0 0 8 0z"/></svg><span class="gallery-badge">Hover to zoom</span></div>
       <div class="gallery-thumbs">
-        <button class="gallery-thumb active" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 2l4 3-2 3-2-3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5l-2 3-2-3 4-3a4 4 0 0 0 8 0z"/></svg></button>
-        <button class="gallery-thumb" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
-        <button class="gallery-thumb" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 14l4-4 4 4 4-4 4 4"/></svg></button>
-        <button class="gallery-thumb" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+        <button class="gallery-thumb active" aria-label="Photo 1" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 2l4 3-2 3-2-3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5l-2 3-2-3 4-3a4 4 0 0 0 8 0z"/></svg></button>
+        <button class="gallery-thumb" aria-label="Photo 2" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+        <button class="gallery-thumb" aria-label="Photo 3" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 14l4-4 4 4 4-4 4 4"/></svg></button>
+        <button class="gallery-thumb" aria-label="Photo 4" onclick="galleryPick(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
       </div>
       <div style="display:flex;gap:var(--s-sm);margin-top:var(--s-md);flex-wrap:wrap"><div class="chip filled">S</div><div class="chip">M</div><div class="chip">L</div><div class="chip outline">XL</div></div>
     </div>
@@ -1146,7 +1146,7 @@ section.hero p{font-size:16px;color:var(--on-surface-muted);max-width:520px;line
 </footer>
 </div>
 <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
-<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag">
+<aside class="cart-drawer" id="cart-panel" aria-label="Shopping bag">
   <div class="cart-head"><span class="t">Your Bag</span><span class="cnt">3 items</span><button class="cart-close" aria-label="Close bag" onclick="closeCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="cart-ship"><div class="msg">Add <b>$12.00</b> more for free shipping</div><div class="cart-ship-bar"><div class="cart-ship-fill" style="width:94%"></div></div></div>
   <div class="cart-items">
@@ -1212,8 +1212,8 @@ function copyAllAsMarkdown(){
 }
 function copySwatch(el){const hex=el.dataset.hex;if(hex)navigator.clipboard.writeText(hex)}
 /* ==GEN-JS-END== */
-function openCart(){document.getElementById('cart-drawer').classList.add('open');document.getElementById('cart-overlay').classList.add('show')}
-function closeCart(){document.getElementById('cart-drawer').classList.remove('open');document.getElementById('cart-overlay').classList.remove('show')}
+function openCart(){document.getElementById('cart-panel').classList.add('open');document.getElementById('cart-overlay').classList.add('show')}
+function closeCart(){document.getElementById('cart-panel').classList.remove('open');document.getElementById('cart-overlay').classList.remove('show')}
 function galleryPick(btn){btn.parentElement.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));btn.classList.add('active')}
 let promoSec=4*3600+23*60+11;
 setInterval(()=>{promoSec--;if(promoSec<0)promoSec=4*3600+23*60+11;const h=Math.floor(promoSec/3600),m=Math.floor((promoSec%3600)/60),s=promoSec%60;const t=document.getElementById('promo-timer');if(t)t.innerHTML='<span class="unit">'+String(h).padStart(2,'0')+'</span><span class="sep">:</span><span class="unit">'+String(m).padStart(2,'0')+'</span><span class="sep">:</span><span class="unit">'+String(s).padStart(2,'0')+'</span>';},1000);
